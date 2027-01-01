@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Rollpick · The Ad Got the Install. Did Anyone Use the App?">
+<meta property="og:description" content="Watch three ads. Try the photo picker. Choose which opening deserves a second test.">
+<meta property="og:image" content="https://maydalabs.github.io/rollpick/media/A.jpg">
+<meta property="og:image:alt" content="Rollpick. One jump. 12 shots. Choose your favorite skate photo.">
+<meta property="og:url" content="https://maydalabs.github.io/rollpick/">
+<link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#faf8ef">
+<title>Rollpick — The Ad Got the Install. Did Anyone Use the App?</title>
+<meta name="description" content="Three ten-second ads for a fictional photo app. Watch, try the product and decide which ad earns a second test. An independent creative study for Oak Technology by Mehmet Emin Mayda.">
+<link rel="icon" href="roll.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="try.css">
+</head>
+<body>
+<a href="#ads" class="skip">Skip to the ads</a>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icons"><defs>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19M4 13l8 8 8-8"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M2 12h19M13 4l8 8-8 8"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6 4.8Q6 2.6 8.1 3.8L21 11Q22.6 12 21 13L8.1 20.2Q6 21.4 6 19.2Z"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="replay" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 3v7h7"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path stroke-width="3.2" d="M12 1v22M1 12h22M4 4l16 16M4 20 20 4M8 2l8 20M2 16l20-8M8 22 16 2M2 8l20 8"/></symbol>
+</defs></svg>
+<div class="page" id="top"><header class="wrap"><a class="brand" href="#top"><img src="roll.svg" alt="" width="46" height="42">Rollpick</a><nav aria-label="Explore"><a href="#ads">The ads</a><a href="#results">Results</a><a href="#plan">Next test</a></nav>
+<button class="try" data-try>Try Rollpick <svg><use href="#out"/></svg></button></header>
+<main>
+<section id="ads" class="wrap hero" aria-labelledby="title">
+<div class="copy"><div class="eyebrow"><i></i> Creative study <b>/</b> Oak Technology</div>
+<h1 id="title">The ad got <br>the install.<br><em>Did anyone <br>use the app<span>?</span></em></h1>
+<p>One skateboard trick. Twelve photos. Rollpick helps you pick a favorite. Which ad would get you to save your first shot?</p>
+<div class="actions"><button class="primary" id="reel"><svg><use href="#play"/></svg> Play all three <span>30s</span></button><a href="#results">See results <svg><use href="#down"/></svg></a></div>
+</div>
+<div class="rack">
+<div class="indexbar"><span><svg><use href="#spark"/></svg> Three opening hooks</span><span>9:16 &nbsp; / &nbsp; 10s each</span></div>
+<div class="covers">
+<button class="cover A" data-ad="A" aria-label="Play ad A, The backlog. One jump. 12 shots. 10 seconds.">
+<span class="poster"><video aria-hidden="true" muted playsinline preload="metadata" src="media/A.mp4" poster="media/A.jpg" width="1080" height="1920"></video><span class="playicon"><svg><use href="#play"/></svg></span></span>
+<span class="legend"><b>A</b>The backlog</span></button>
+<button class="cover B" data-ad="B" aria-label="Play ad B, The choice. Pick one. 05 or 08? 10 seconds.">
+<span class="poster"><video aria-hidden="true" muted playsinline preload="metadata" src="media/B.mp4" poster="media/B.jpg" width="1080" height="1920"></video><span class="playicon"><svg><use href="#play"/></svg></span></span>
+<span class="legend"><b>B</b>The choice</span></button>
+<button class="cover C" data-ad="C" aria-label="Play ad C, The walkthrough. 12 to 1. In 3 taps. 10 seconds.">
+<span class="poster"><video aria-hidden="true" muted playsinline preload="metadata" src="media/C.mp4" poster="media/C.jpg" width="1080" height="1920"></video><span class="playicon"><svg><use href="#play"/></svg></span></span>
+<span class="legend"><b>C</b>The walkthrough</span></button>
+</div>
+<div class="spool"><span></span><button type="button" id="compare" aria-pressed="false"><svg aria-hidden="true"><use href="#play"/></svg><span>Compare the first 3 seconds</span></button><span></span></div>
+<p id="syncStatus" class="spoken" aria-live="polite"></p>
+</div>
+</section>
+<section class="guess wrap" id="predict" aria-label="Predict the winner"><div><svg><use href="#spark"/></svg><div><h2>Which ad would you back?</h2><p>Predict which ad gets the most first saves, then check the simulation.</p></div></div>
+<div class="predict"><button data-vote="A" aria-pressed="false"><b>A</b> backlog</button><button data-vote="B" aria-pressed="false"><b>B</b> choice</button><button data-vote="C" aria-pressed="false"><b>C</b> walkthrough</button></div></section>
+<section class="results" id="results" aria-labelledby="results-head">
+<div class="wrap">
+<div class="meta"><div class="eyebrow"><i></i> 01 &nbsp; / &nbsp; Results</div><span class="simtag">Simulated campaign</span></div>
+<div class="rhead"><h2 id="results-head">Who actually<br><em>saved a shot?</em></h2><p>Each ad gets <strong>$1,200</strong> and <strong>100,000 impressions</strong>. A first save means a new user kept a favorite within 24 hours of installing. Change the goal to see who wins.</p></div>
+<div id="voted" aria-live="polite" hidden></div>
+<div class="tabs" role="group" aria-label="Compare by objective"><button data-goal="views">3s views</button><button data-goal="clicks">Clicks</button><button data-goal="installs">Installs</button><button data-goal="keepers" aria-pressed="true">First saves</button><button data-goal="returns">Day 7</button></div>
+<div class="chartBox"><div class="graph">
+<div class="charthead"><span id="metricTitle">First saves</span><span id="unit">Per save</span></div>
+<div class="lane A"><div class="laneid"><b>A</b><span>backlog</span></div><div class="track"><div class="bar"></div><strong></strong></div><span class="cost"></span></div><div class="lane B"><div class="laneid"><b>B</b><span>choice</span></div><div class="track"><div class="bar"></div><strong></strong></div><span class="cost"></span></div><div class="lane C"><div class="laneid"><b>C</b><span>walkthrough</span></div><div class="track"><div class="bar"></div><strong></strong></div><span class="cost"></span></div>
+</div><aside aria-live="polite" aria-atomic="true"><div class="eyebrow" id="champ"></div><h3 id="bigNum"></h3><p id="insight"></p></aside></div>
+<div class="stress">
+<div class="stresscopy"><div class="eyebrow">Stress test <svg><use href="#next"/></svg></div><h3>What if more installers<br> saved a photo?</h3><p>Move a slider to change the share of installs that lead to a first save. Watch the cost per save and day-seven results change.</p>
+<button id="reset"><svg><use href="#replay"/></svg> Restore original rates</button></div>
+<div class="sliders"><div class="slider A"><label for="rateA">A &nbsp; backlog</label><output for="rateA">20%</output><input type="range" id="rateA" min="0" max="100" step="1" value="20" data-rate="A"></div><div class="slider B"><label for="rateB">B &nbsp; choice</label><output for="rateB">32%</output><input type="range" id="rateB" min="0" max="100" step="1" value="32" data-rate="B"></div><div class="slider C"><label for="rateC">C &nbsp; walkthrough</label><output for="rateC">60%</output><input type="range" id="rateC" min="0" max="100" step="1" value="60" data-rate="C"></div><div id="threshold" aria-live="polite"></div></div></div>
+<details class="math"><summary>All metrics &amp; assumptions <span aria-hidden="true">+</span></summary>
+<div class="data"><table><caption>Simulated cohorts · current slider values</caption><thead><tr><th scope="col">Metric</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody id="rows"></tbody></table>
+<div><h3>How to read the test</h3><p>Three equal, non-overlapping groups in one fictional mobile feed. Each person sees one ad. Audience mix, placement, product, sound and final seven seconds stay fixed.</p>
+<p>Each step is a subset of the previous one. A view lasts at least three seconds. An install follows a click within 24 hours. Day 7 counts people who saved a first shot, then saved another 168 to 192 hours after installing.</p>
+<p>Hook rate and click rate use impressions. Install conversion uses clicks. First-save and day-seven rates use installs. Costs divide spend by people reaching that step.</p>
+<p>Sliders keep the share of first savers who return fixed within each group. Counts round to whole people. Dashes mean the cost is undefined. All numbers are invented for this exercise.</p>
+<a download="Rollpick-simulated.csv" id="export" href="rollpick-simulated.csv">Download current CSV <svg><use href="#down"/></svg></a></div></div></details>
+</div></section>
+<section id="plan" class="wrap plan" aria-labelledby="plan-head">
+<div class="meta"><div class="eyebrow"><i></i> 02 &nbsp; / &nbsp; Creative brief</div><span class="orig">Based on original rates</span></div>
+<div class="briefgrid"><div class="still"><img src="media/05.jpg" alt="Skateboarder at the peak of the jump, frame five" width="370" height="346"><div>05 / 12 <span>THE KEEPER</span></div><svg><use href="#spark"/></svg></div>
+<div class="plancopy"><h2 id="plan-head">Keep the promise.<br><em>Test the question.</em></h2>
+<p>A had the lowest cost per install. B drew the most three-second views. C showed all three taps and earned twice as many first saves as A in the simulation. <strong>I’d take C into the next test.</strong></p>
+<div class="ab"><div><small>Control · C</small><h3>12 to 1. In 3 taps.</h3></div><div><small>Challenger · D</small><h3>Pick 1 of 12 in 3 taps?</h3></div></div>
+<p>Does a question invite more people in without losing C’s clarity? Change only the headline over C’s photo grid. Keep timing, audience, spend, audio and the store page identical.</p>
+<details><summary>Production brief and decision rule <span aria-hidden="true">+</span></summary>
+<p><strong>Audience.</strong> People who take bursts of action shots and leave them unsorted. The ad should make one small decision feel easy.</p>
+<p><strong>0–3s.</strong> Lock C’s lime background, twelve frames and checkmark. Replace the two headline lines with “Pick 1 of 12” and “in 3 taps?” Keep the same type size and positions. No other changes.</p>
+<p><strong>3–10s.</strong> Keep the three actions in order. Open a burst, choose a frame, keep it. Finish with “Find your keeper.” Carry that same first save into the store preview.</p>
+<p><strong>Measure.</strong> Split eligible viewers randomly 50/50. Deduplicate installs and saves by user, verify attribution and set the sample size using real baseline rates before launch. Give every installer eight full days to return.</p>
+<p><strong>Decision.</strong> Advance D only if cost per first save improves by at least 10%, the 95% confidence interval for that improvement excludes zero and day-seven saves per install hold steady or improve. Otherwise keep C. These are proposed thresholds.</p>
+</details>
+<button data-try class="primary">Try the three taps <svg><use href="#out"/></svg></button></div></div>
+</section>
+</main>
+<footer class="wrap"><div><strong>Rollpick</strong> <span>Independent concept for Oak Technology by <a href="https://maydalabs.com/">Mehmet Emin Mayda</a>.</span></div><p>Fictional app and simulated results. AI-generated photos and music. No tracking.</p><a href="#top">Back to top ↑</a></footer></div>
+<dialog id="theater" aria-label="Rollpick ad player">
+<div class="tbar"><span id="playing"></span><button id="close" aria-label="Close video"><svg><use href="#cross"/></svg></button></div>
+<video playsinline controls preload="none" aria-label="Rollpick vertical ad"></video>
+<div class="transport"><button aria-label="Play ad A" data-clip="A">A</button><button aria-label="Play ad B" data-clip="B">B</button><button aria-label="Play ad C" data-clip="C">C</button><button id="all">Play all <svg><use href="#play"/></svg></button></div>
+<p id="playerMsg" aria-live="polite"></p><div class="endActions" hidden><button id="toApp">Try the 3 taps <svg><use href="#out"/></svg></button><button id="toVote">Pick a winner <svg><use href="#down"/></svg></button></div></dialog>
+<noscript>JavaScript is required for the interactive preview. <a href="media/A.mp4">Watch A</a> · <a href="media/B.mp4">Watch B</a> · <a href="media/C.mp4">Watch C</a></noscript>
+<script src="model.js"></script><script src="try.js"></script><script src="main.js"></script>
+</body></html>

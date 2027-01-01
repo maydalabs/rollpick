@@ -1,0 +1,4 @@
+data_type,creative_id,spend_usd,impressions,views_3s,clicks,installs,keepers_24h,returns_d7,hook_rate,ctr,cvr,cpi_usd,activation_rate,cpa_usd,d7_per_install,cpr_usd
+simulated,A,1200,100000,34000,2000,600,120,30,0.34,0.02,0.3,2,0.2,10,0.05,40
+simulated,B,1200,100000,41000,2500,500,160,48,0.41,0.025,0.2,2.4,0.32,7.5,0.096,25
+simulated,C,1200,100000,29000,1600,400,240,96,0.29,0.016,0.25,3,0.6,5,0.24,12.5

@@ -1,0 +1,6 @@
+.DS_Store
+*.private.*
+*.pdf
+*.wav
+*.dat
+__pycache__/

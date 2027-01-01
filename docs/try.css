@@ -1,0 +1,208 @@
+/* Rollpick sample viewer. Native dialog keeps focus away from the study. */
+#tryRoll {
+  --rp-ink:#161918;
+  --rp-paper:#faf8ef;
+  --rp-orange:#ff572e;
+  --rp-lime:#e1ff4f;
+  --rp-space:clamp(14px,4vw,24px);
+  box-sizing:border-box;
+  position:fixed;
+  inset:0;
+  width:min(422px,100vw - 24px);
+  max-width:none;
+  height:fit-content;
+  max-height:calc(100vh - 24px);
+  max-height:calc(100dvh - 24px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  margin:auto;
+  padding:0 var(--rp-space) var(--rp-space);
+  border:1px solid var(--rp-ink);
+  border-radius:23px;
+  font:500 15px/1.4 Manrope,Arial,sans-serif;
+  letter-spacing:normal;
+  color:var(--rp-ink);
+  text-align:left;
+  background:var(--rp-paper);
+  box-shadow:0 30px 85px #0a110f55;
+}
+#tryRoll:not([open]) { display:none }
+#tryRoll::backdrop { background:rgba(12,15,14,.72); backdrop-filter:blur(6px) }
+#tryRoll * { box-sizing:border-box }
+#tryRoll :is(button,a) {
+  appearance:none;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:9px;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  font:inherit;
+  letter-spacing:inherit;
+  color:inherit;
+  text-decoration:none;
+  text-transform:none;
+  background:none;
+  box-shadow:none;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+#tryRoll :is(button,a):focus-visible { outline:3px solid #1460db; outline-offset:2px; z-index:3 }
+#tryRoll svg { display:block; width:20px; height:20px; flex:none }
+#tryRoll .rpBar {
+  position:sticky;
+  top:0;
+  z-index:5;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-height:61px;
+  padding-block:8px;
+  background:var(--rp-paper);
+  border-bottom:1px dashed #16191857;
+}
+#tryRoll .rpLogo { display:flex; align-items:center; gap:6px; margin-right:auto; font-size:21px; font-weight:800; letter-spacing:-.07em }
+#tryRoll .rpLogo svg { width:25px; height:25px; stroke-width:2.3; color:var(--rp-orange) }
+#tryRoll :is(.rpMeter,.rpCaption,.rpSheet span) {
+  font:700 11px/1.15 ui-monospace,"SFMono-Regular",Consolas,monospace;
+  letter-spacing:.045em;
+}
+#tryRoll .rpX { width:42px; height:42px; border:1px solid #16191836; border-radius:50% }
+#tryRoll #rpTitle {
+  font:800 clamp(25px,7.6vw,33px)/1.1 Manrope,Arial,sans-serif;
+  letter-spacing:-.061em;
+  color:var(--rp-ink);
+  padding:0;
+  margin:20px 0 6px;
+  outline:none;
+}
+#tryRoll #rpHint { padding:0; margin:0; color:#505350; font:500 14px/1.45 Manrope,Arial,sans-serif; letter-spacing:-.016em }
+#tryRoll .rpPrint {
+  position:relative;
+  width:min(88%,max(194px,46dvh));
+  max-width:100%;
+  margin:24px auto 21px;
+  isolation:isolate;
+}
+#tryRoll .rpPrint img, #tryRoll .rpSheet img {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:370/346;
+  border:0;
+  border-radius:0;
+  object-fit:contain;
+}
+#tryRoll :is(.rpFront,.rpBack) {
+  position:relative;
+  border:1px solid #16191842;
+  border-radius:3px;
+  padding:8px 8px 0;
+  background:#fffef9;
+  box-shadow:0 7px 12px -6px #191c1b48,0 2px 3px #191c1b0c;
+}
+#tryRoll .rpBack { position:absolute; inset:0; z-index:-1; transform:rotate(8deg) translateX(3%); padding-bottom:8px }
+#tryRoll .rpBack:first-child { transform:rotate(-8deg) translateX(-3%) }
+#tryRoll .rpFront { animation:rpDevelop .22s ease-out both }
+#tryRoll[data-step="1"] .rpPrint { width:min(82%,max(170px,48dvh)); margin-block:38px 39px }
+#tryRoll[data-step="1"] .rpFront { transform:rotate(-1.8deg) }
+#tryRoll .rpCaption { display:flex; align-items:center; justify-content:space-between; height:34px; font-size:10px }
+#tryRoll .rpStrip { display:flex; gap:2px }
+#tryRoll .rpStrip i { width:4px; height:10px; background:#d5d5ce }
+#tryRoll .rpStrip .rpHere { background:var(--rp-orange) }
+#tryRoll .rpSeal {
+  position:absolute;
+  bottom:17px;
+  right:-11px;
+  display:grid;
+  place-items:center;
+  border:1.5px solid var(--rp-ink);
+  border-radius:50%;
+  background:var(--rp-lime);
+  color:var(--rp-ink);
+  width:54px;
+  height:54px;
+  transform:rotate(12deg);
+  box-shadow:0 2px var(--rp-ink);
+}
+#tryRoll .rpSeal svg { width:31px; height:31px; fill:currentColor }
+#tryRoll .rpSheet {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  padding:6px;
+  gap:5px;
+  width:min(100%,max(228px,calc((100dvh - 232px) * .79)));
+  margin:19px auto 0;
+  border-radius:12px;
+  background:var(--rp-ink);
+}
+#tryRoll .rpSheet button {
+  display:block;
+  position:relative;
+  border-radius:4px;
+  overflow:hidden;
+  scroll-margin:72px 0 12px;
+  transition:transform .15s ease;
+}
+#tryRoll .rpSheet button:focus-visible { outline-color:var(--rp-lime) }
+#tryRoll .rpSheet span {
+  position:absolute;
+  left:3px;
+  bottom:3px;
+  padding:3px 5px;
+  color:#fff;
+  background:#161918df;
+  border-radius:3px;
+  font-size:10px;
+}
+#tryRoll :is(.rpAction,.rpAlt) {
+  width:100%;
+  min-height:50px;
+  padding:10px;
+  border-radius:50px;
+  background:var(--rp-ink);
+  font-size:16px;
+  font-weight:800;
+  color:var(--rp-paper);
+  letter-spacing:-.027em;
+  transition:background-color .16s ease,color .16s ease;
+}
+#tryRoll .rpAction svg { color:var(--rp-lime) }
+#tryRoll [data-rp="open"] { flex-direction:row-reverse }
+#tryRoll .rpAlt {
+  border:1px solid #16191838;
+  background:transparent;
+  margin-top:9px;
+  min-height:44px;
+  padding:7px;
+  font-size:14px;
+  color:var(--rp-ink);
+}
+#tryRoll .rpAlt svg { width:16px; height:16px }
+#tryRoll .rpPair { display:flex; gap:9px }
+@media (hover:hover) {
+  #tryRoll .rpSheet button:hover { transform:scale(1.035); z-index:2; outline:2px solid var(--rp-lime) }
+  #tryRoll .rpAction:hover { color:var(--rp-ink); background:var(--rp-lime) }
+  #tryRoll .rpAction:hover svg { color:inherit }
+  #tryRoll :is(.rpX,.rpAlt):hover { background:#1619180d }
+}
+@media (max-height:700px) {
+  #tryRoll { --rp-space:16px }
+  #tryRoll .rpBar { padding-block:4px; min-height:50px }
+  #tryRoll #rpTitle { margin:12px 0 4px; font-size:26px }
+  #tryRoll #rpHint { font-size:13px }
+  #tryRoll .rpPrint { width:min(88%,max(165px,calc(100dvh - 354px))); margin-block:16px }
+  #tryRoll .rpSheet { margin-block:12px 0 }
+  #tryRoll .rpCaption { height:26px; font-size:9px }
+}
+@media (max-width:340px), (max-height:550px) {
+  #tryRoll .rpStrip { display:none }
+  #tryRoll .rpBar { gap:6px }
+  #tryRoll .rpMeter { font-size:10px }
+}
+@keyframes rpDevelop { from { opacity:.4; translate:0 7px } to { opacity:1; translate:0 0 } }
+@media (prefers-reduced-motion:reduce) {
+  #tryRoll *, #tryRoll .rpFront { animation:none; transition:none }
+}
